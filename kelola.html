@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Kelola FAQ CASN</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<h1>Kelola Inventaris FAQ</h1>
+<p class="mut">Perubahan hanya ada di browser ini. Setelah selesai, klik <b>Unduh faq.js</b> lalu timpa <code>data/faq.js</code>. <a href="index.html">Lihat FAQ</a></p>
+<form class="card" id="f">
+<label>Pertanyaan<input name="question" required></label>
+<label>Jawaban<textarea name="answer" rows="5" required></textarea></label>
+<label>Kelompok (tab atas)<input name="group" placeholder="Seleksi CASN 2026"></label>
+<label>Kategori<input name="category" required></label>
+<label><input type="checkbox" name="verified"> Sudah diverifikasi</label>
+<div class="row"><button class="on" id="save">Tambah</button><button type="reset">Batal</button></div>
+</form>
+<div class="row"><button id="dl" class="on">Unduh faq.js</button></div>
+<div id="list"></div>
+</main>
+<script src="data/faq.js"></script><script src="common.js"></script>
+<script>
+const D=window.FAQ_DATA,f=document.getElementById('f'),F=f.elements,save=document.getElementById('save');
+let editing=null,dirty=false;
+f.onreset=()=>{editing=null;save.textContent='Tambah'};
+f.onsubmit=e=>{e.preventDefault();
+  const item={id:editing||'q'+Date.now(),group:F.group.value.trim(),category:F.category.value.trim(),question:F.question.value.trim(),answer:F.answer.value.trim(),source:F.source.value.trim(),verified:F.verified.checked};
+  const n=D.items.findIndex(i=>i.id===editing);n<0?D.items.push(item):D.items[n]=item;
+  dirty=true;f.reset();render()};
+function render(){document.getElementById('list').replaceChildren(...D.items.map(i=>{
+  let armed=false;
+  const del=el('button',{textContent:'Hapus',onclick:()=>{if(!armed){armed=true;del.textContent='Klik lagi untuk hapus';return}D.items=D.items.filter(x=>x!==i);if(editing===i.id)f.reset();dirty=true;render()}});
+  const ed=el('button',{textContent:'Ubah',onclick:()=>{for(const k of ['question','answer','group','category','source'])F[k].value=i[k]||'';F.verified.checked=i.verified;editing=i.id;save.textContent='Simpan';f.scrollIntoView()}});
+  return el('div',{className:'card'},el('b',{textContent:i.question}),el('div',{className:'row'},ed,del))}))}
+document.getElementById('dl').onclick=()=>{
+  const t=new Date();D.updated=[t.getFullYear(),t.getMonth()+1,t.getDate()].map(x=>String(x).padStart(2,'0')).join('-');
+  const a=el('a',{href:URL.createObjectURL(new Blob(['window.FAQ_DATA = '+JSON.stringify(D,null,2)+';\n'],{type:'text/javascript'})),download:'faq.js'});a.click();dirty=false};
+onbeforeunload=e=>{if(dirty)e.preventDefault()};
+render();
+</script></body></html>

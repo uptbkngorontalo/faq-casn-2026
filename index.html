@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inventaris FAQ Seleksi CASN (tidak resmi)</title><link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fafbfd;--card:#fff;--fg:#1b293b;--mut:#64748b;--line:#e5eaf1;--acc:#167d73;--soft:#e7f4f2}
+@media(prefers-color-scheme:dark){:root{--bg:#11161c;--card:#1a212a;--fg:#e7edf3;--mut:#9aa8b6;--line:#2c3743;--acc:#5cc8bc;--soft:#17302f}}
+body{font-family:Poppins,system-ui,sans-serif;font-size:15px}
+header{background:var(--card);box-shadow:0 1px 10px #0000000f;padding:14px 20px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+main{max-width:1040px;padding:40px 16px}
+h1{text-align:center;text-transform:uppercase;font-size:1.6rem}
+h1::after{content:"";display:block;width:76px;height:4px;border-radius:4px;background:var(--acc);margin:10px auto 0}
+.center{text-align:center}.search{display:block;max-width:420px;margin:20px auto}
+.pills{justify-content:center}.pills button{border-radius:99px;font-size:.85rem;font-weight:600;color:var(--mut)}
+.pills button.on{color:var(--card)}
+.cols{display:grid;grid-template-columns:200px minmax(0,1fr);gap:20px;align-items:start;margin-top:20px}
+nav,#list{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 2px 8px #0000000a}
+nav button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-left:3px solid transparent;border-radius:0;padding:12px 15px;font-size:.88rem;font-weight:600;color:var(--mut)}
+nav button.on{background:var(--soft);color:var(--acc);border-left-color:var(--acc)}
+#list details{margin:0;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:14px 20px}
+#list summary{list-style:none;font-weight:500;position:relative;padding-left:24px}
+#list summary::-webkit-details-marker{display:none}
+#list summary::before{content:"✓";position:absolute;left:0;color:var(--acc)}
+#list details[open] summary{color:var(--acc)}
+#list details>*:not(summary){margin-left:24px}
+#list>p{padding:0 20px}
+@media(max-width:640px){.cols{grid-template-columns:minmax(0,1fr)}nav{display:flex;overflow-x:auto}nav button{width:auto;white-space:nowrap;border-left:0;border-bottom:3px solid transparent}nav button.on{border-bottom-color:var(--acc)}}
+</style></head>
+<body>
+<header><b>Inventaris FAQ CASN</b><span class="mut">Bukan situs resmi · <a href="https://sscasn.bkn.go.id/faq/">FAQ resmi SSCASN</a></span></header>
+<main>
+<h1>Frequently Asked Questions</h1>
+<input class="search" id="q" type="search" placeholder="Cari pertanyaan atau jawaban…" aria-label="Cari">
+<div class="row pills" id="groups"></div>
+<div class="cols"><nav id="cats" aria-label="Kategori"></nav><div id="list"></div></div>
+<p class="mut center" id="info"></p>
+<footer class="mut center">UPSCPKP BKN Gorontalo.</footer>
+</main>
+<script src="data/faq.js"></script><script src="common.js"></script>
+<script>
+const D=window.FAQ_DATA;
+const $=id=>document.getElementById(id),q=$('q');
+const grp=i=>i.group||'Seleksi CASN 2026';
+const target=D.items.find(i=>'#'+i.id===location.hash);
+let group=target?grp(target):grp(D.items[0]||{}),cat=target?target.category:'';
+const btn=(text,on,onclick)=>el('button',{type:'button',textContent:text,className:on?'on':'',onclick});
+function render(){
+  const words=q.value.toLowerCase().split(/\s+/).filter(Boolean);
+  const groups=[...new Set(D.items.map(grp))];
+  const inGroup=D.items.filter(i=>grp(i)===group);
+  const names=[...new Set(inGroup.map(i=>i.category))];
+  if(!names.includes(cat))cat=names[0];
+  $('groups').replaceChildren(...groups.map(g=>btn(g,g===group,()=>{group=g;q.value='';render()})));
+  $('cats').replaceChildren(...names.map(c=>btn(c,!words.length&&c===cat,()=>{cat=c;q.value='';render()})));
+  // saat mencari, hasil diambil dari semua kelompok dan kategori
+  const found=words.length?D.items.filter(i=>words.every(w=>(i.question+' '+i.answer).toLowerCase().includes(w))):inGroup.filter(i=>i.category===cat);
+  $('info').textContent=found.length+' ditampilkan dari '+D.items.length+' pertanyaan · diperbarui '+D.updated;
+  $('list').replaceChildren(...found.map(i=>{
+    const d=el('details',{id:i.id,open:i===target},
+      el('summary',{textContent:i.question}),
+      el('p',{className:'ans'},...linkify(i.answer)));
+    return d}));
+  if(!found.length)$('list').append(el('p',{textContent:'Tidak ada pertanyaan yang cocok.'}));
+}
+q.oninput=render;render();
+</script></body></html>
