@@ -35,14 +35,6 @@ window.FAQ_DATA = {
       "source": "https://marinews.mahkamahagung.go.id/berita/pppk-ingin-jadi-hakim-tak-perlu-mundur-untuk-cpns-2026-0b6I",
       "verified": false
     },
-    {
-      "id": "q14",
-      "category": "Pendaftaran",
-      "question": "Nama di akun SSCASN salah satu huruf. Apakah berpengaruh?",
-      "answer": "Berisiko pada verifikasi administrasi jika berbeda dengan KTP/ijazah. Data akun yang sudah diproses tidak bisa diubah sendiri; laporkan ke https://helpdesk-sscasn.bkn.go.id dan jangan membuat akun baru. Tunggu solusi sebelum mengakhiri pendaftaran.",
-      "source": "https://www.suara.com/lifestyle/2026/12/02/151021/cara-memperbaiki-data-ijazah-atau-nama-yang-salah-di-akun-sscasn-sebelum-resume-cpns",
-      "verified": false
-    },
     {"id":"k1","category":"Pendaftaran","question":"Instansi apa saja yang menyelenggarakan CASN Nasional 2026?","answer":"Badan Gizi Nasional (BGN), Badan Intelijen Negara (BIN), Badan Pemeriksa Keuangan (BPK), Badan Pengawasan Keuangan dan Pembangunan (BPKP), Badan Pusat Statistik (BPS), Badan Siber dan Sandi Negara (BSSN), Kejaksaan Republik Indonesia, Kementerian Agama, Kementerian Hak Asasi Manusia, Kementerian Imigrasi dan Pemasyarakatan, Kementerian Kehutanan, Kementerian Kelautan dan Perikanan, Kementerian Kependudukan dan Pembangunan Keluarga / Badan Kependudukan dan Keluarga Berencana Nasional, Kementerian Kesehatan, Kementerian Keuangan, Kementerian Koperasi, Kementerian Luar Negeri, Kementerian Pendidikan Dasar dan Menengah, Kementerian Pertanian, Kepolisian Negara Republik Indonesia, Mahkamah Agung Republik Indonesia.","source":"https://sscasn.bkn.go.id/faq/","verified":true},
     {"id":"k3","category":"Seleksi","question":"Apa itu seleksi administrasi dan apa hasilnya?","answer":"Seleksi administrasi dilakukan oleh Panitia Seleksi untuk menilai kesesuaian dokumen pelamaran dengan persyaratan. Jika dokumen memenuhi syarat, peserta dinyatakan lulus seleksi administrasi dan berhak mengikuti SKD; jika tidak, peserta dinyatakan tidak lulus. Hasil seleksi administrasi diumumkan secara terbuka.","source":"https://sscasn.bkn.go.id/faq/","verified":true},
     {"id":"k4","category":"Seleksi","question":"Bagaimana jika saya keberatan atas hasil seleksi administrasi (masa sanggah)?","answer":"Peserta yang keberatan dapat mengajukan sanggahan melalui SSCASN paling lama 3 (tiga) hari sejak hasil seleksi administrasi diumumkan. Panitia Seleksi dapat menerima sanggahan apabila kesalahan bukan berasal dari peserta, atau menolaknya apabila kesalahan berasal dari peserta. Jika sanggahan diterima, hasil administrasi diumumkan ulang paling lama 7 (tujuh) hari sejak masa sanggah berakhir.","source":"https://sscasn.bkn.go.id/faq/","verified":true},
